@@ -7,6 +7,7 @@ INSTALL_REQUIRES = [
     "mjlab==1.2.0",
     "mujoco==3.5.0",  # Match mujoco-warp; newer APIs remove mjENBL_MULTICCD.
     "mujoco-warp==3.5.0",
+    "warp-lang==1.12.1",  # mjlab's CUDA graph check uses the legacy wp.context API.
     "scipy",  # mjlab 1.2.0 imports SciPy but omits it from its dependencies.
     "onnxruntime==1.22.0",  # Match the bundled C++ ONNX Runtime.
 ]

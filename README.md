@@ -53,7 +53,7 @@ python -I -m pip check
 python -I -c "from mjlab.envs import mdp; import scipy.interpolate; import onnxruntime; import onnx"
 ```
 
-위 설치 명령은 mjlab 1.2.0, MuJoCo 3.5.0, mujoco-warp 3.5.0, ONNX Runtime 1.22.0을 설치하며, `[export]`는 ONNX 검사에 필요한 패키지를 포함한다.
+위 설치 명령은 mjlab 1.2.0, MuJoCo 3.5.0, mujoco-warp 3.5.0, Warp 1.12.1, ONNX Runtime 1.22.0을 설치하며, `[export]`는 ONNX 검사에 필요한 패키지를 포함한다.
 MuJoCo도 함께 고정해야 한다. 설치 중 들어왔던 MuJoCo 4.0.1에는 `mjENBL_MULTICCD`가 없어 mujoco-warp 3.5.0을 import할 수 없었다.
 또한 mjlab 1.2.0의 패키지 의존성에서 누락된 SciPy를 함께 설치한다. 지형 모듈을 통해 설정 로딩 시에도 필요하다.
 위 명령은 MuJoCo 버전과 SciPy를 명시해 설치하고, C++ 빌드 전에 의존성·import를 검사한다.
@@ -278,6 +278,7 @@ C++ 관련 테스트는 위의 `BUILD_OFFLINE_TESTS=ON` 빌드 후 실행한다.
 | --- | --- |
 | `bad file: .../config/deploy.yaml` | 오래된 실행 파일. [실기용 SDK·C++ 빌드](#실기용-sdkc-빌드)에 따라 configure·빌드 후 `--check-policy` 재실행 |
 | `AttributeError: ... mjENBL_MULTICCD` | MuJoCo 4.x와 mujoco-warp 3.5.0 충돌. 아래 [설치 중단 후 복구](#설치-중단-후-복구)로 4.x 분리 패키지 제거 후 3.5.0 재설치 |
+| `AttributeError: module 'warp' has no attribute 'context'` | mjlab 1.2.0의 CUDA 그래프 검사에는 Warp 1.12.1이 필요하다. mjlab 환경에서 `python -I -m pip install 'warp-lang==1.12.1'` 실행 |
 | `ModuleNotFoundError: No module named 'scipy'` | mjlab 환경에서 `python -I -m pip install scipy` 후 import 검사 재실행 |
 | Conda/PyPI DNS 조회·다운로드 실패 | `Could not resolve host`, `Temporary failure in name resolution`이면 인터넷·DNS·프록시 설정 확인. 접속 가능한 터미널에서 실패한 단계부터 재실행. 캐시가 불완전하면 오프라인 설치로 해결되지 않음 |
 | `a2_ctrl` 실행 파일 없음 | [설치](#설치)의 SDK·C++ 빌드 수행 |

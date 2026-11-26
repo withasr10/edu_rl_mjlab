@@ -9,3 +9,4 @@ deploy/robots/a2/build
 simulate/build
 __pycache__/
 *.py[cod]
+networks/261123_test/*
